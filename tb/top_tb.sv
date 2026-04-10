@@ -14,14 +14,16 @@
 module top_tb;
 
 /** declare tb signals below */
-logic [3:0] bcd_tb;
-logic [6:0] seg7_tb;
+logic [3:0] val1_tb;
+logic [3:0] val2_tb;
+logic [7:0] seg7_tb;
 
 /** declare module(s) below */
 top dut                    // declare an inst of top called "dut" (device under test)
 (
     /** hook up tb signals to dut signals */
-    .bcd(bcd_tb),          // connect dut's bcd input to bcd_tb
+    .val1(val1_tb),          // connect dut's bcd input to bcd_tb
+    .val2(val2_tb),
     .seg7(seg7_tb)         // connect dut's seg7 output to seg7_tb
 );
 
@@ -32,11 +34,11 @@ end
 
 initial begin
     /** testbench logic goes below */
-    // Test all BCD values from 0 to 15
+    val2_tb = 4'b0;
     for (int i = 0; i < 16; i++) begin
-        bcd_tb = i[3:0];    
-        #10;                
-    end
+        val1_tb = i[3:0];
+        #10;
+    end    
 end
 
 endmodule

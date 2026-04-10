@@ -1,2 +1,15 @@
-set_io clk 35
-set_frequency clk 12
+# 7-segment outputs
+set_io seg7[6] 23 //a
+set_io seg7[5] 25 //b
+set_io seg7[4] 26 //c
+set_io seg7[3] 27  //d
+set_io seg7[2] 28   //e 
+set_io seg7[1] 31   //f
+set_io seg7[0] 32   //g
+set_io seg7[7] 46   //h
+
+# val1 inputs (DIP switch 1)
+set_io val1[0] 34
+set_io val1[1] 36
+set_io val1[2] 37
+set_io val1[3] 38
